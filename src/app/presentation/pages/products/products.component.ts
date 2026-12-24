@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { GetProductsUseCase } from '@application/use-cases/products';
 import { ProductGridComponent } from '@presentation/components/product-grid';
 
 @Component({
@@ -12,4 +14,8 @@ import { ProductGridComponent } from '@presentation/components/product-grid';
     </section>
   `
 })
-export class ProductsComponent {}
+export class ProductsComponent {
+  private readonly getProducts = inject(GetProductsUseCase);
+
+  protected readonly products = toSignal(this.getProducts.execute(), { initialValue: [] });
+}
