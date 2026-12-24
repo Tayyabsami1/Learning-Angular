@@ -1,12 +1,7 @@
 @let item = product();
 @let count = quantity();
 
-<button
-  class="btn w-full"
-  type="button"
-  [disabled]="count >= item.stock"
-  (click)="cart.add(item)"
->
+<button class="btn w-full" type="button" [disabled]="count >= item.stock" (click)="cart.add(item)">
   <span aria-live="polite">
     @if (item.stock === 0) {
       Out of stock

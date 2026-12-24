@@ -29,9 +29,12 @@ describe('HTTP interceptors', () => {
     client.get('/custom', { context, headers: { Authorization: 'custom' } }).subscribe();
 
     const requests = backend.match(() => true);
-    expect(requests.map(r => r.request.headers.get('Authorization')))
-      .toEqual([null, 'Bearer test-token', 'custom']);
-    requests.forEach(r => r.flush([]));
+    expect(requests.map((r) => r.request.headers.get('Authorization'))).toEqual([
+      null,
+      'Bearer test-token',
+      'custom'
+    ]);
+    requests.forEach((r) => r.flush([]));
   });
 
   it('tracks overlapping requests through completion and cancellation', () => {
@@ -57,6 +60,8 @@ describe('HTTP interceptors', () => {
     const debug = spyOn(console, 'debug');
     client.post('/private', { secret: 'private' }).subscribe();
     backend.expectOne('/private').flush({});
-    expect(debug).toHaveBeenCalledOnceWith(jasmine.stringMatching(/^\[HTTP\] POST 200 \(\d+ ms\)$/));
+    expect(debug).toHaveBeenCalledOnceWith(
+      jasmine.stringMatching(/^\[HTTP\] POST 200 \(\d+ ms\)$/)
+    );
   });
 });

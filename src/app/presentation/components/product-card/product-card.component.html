@@ -1,12 +1,10 @@
 @let item = product();
 
 <article class="shop-card flex h-full flex-col overflow-hidden text-plum">
-  <a
-    [routerLink]="['/products', item.id]"
-    class="group flex flex-1 flex-col"
-  >
+  <a [routerLink]="['/products', item.id]" class="group flex flex-1 flex-col">
     <div class="relative aspect-square overflow-hidden bg-lilac/30 p-6">
       <img
+        appProductImage
         [src]="item.thumbnailUrl"
         alt=""
         loading="lazy"

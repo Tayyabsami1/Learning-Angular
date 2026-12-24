@@ -39,9 +39,18 @@
     routerLink="/"
     class="flex items-center gap-1.5 justify-self-start font-display text-xl font-semibold tracking-[-0.055em] min-[380px]:text-2xl sm:text-4xl"
   >
-    <img src="bloom.svg" width="36" height="36" alt="" class="hidden size-6 min-[380px]:block sm:size-9" /> Marigold
+    <img
+      src="bloom.svg"
+      width="36"
+      height="36"
+      alt=""
+      class="hidden size-6 min-[380px]:block sm:size-9"
+    />
+    Marigold
   </a>
-  <div class="flex items-center justify-self-end gap-2 text-xs min-[380px]:gap-3 sm:gap-5 sm:text-sm">
+  <div
+    class="flex items-center justify-self-end gap-2 text-xs min-[380px]:gap-3 sm:gap-5 sm:text-sm"
+  >
     @if (session.account(); as account) {
       <span class="hidden max-w-24 truncate xl:inline">Hi, {{ account.firstName }}</span>
       <button type="button" (click)="session.logout()" class="cursor-pointer hover:underline">
@@ -53,7 +62,8 @@
         routerLinkActive="underline"
         ariaCurrentWhenActive="page"
         class="whitespace-nowrap py-2 underline-offset-4 hover:underline"
-      >Log in</a>
+        >Log in</a
+      >
       <a
         routerLink="/signup"
         routerLinkActive="ring-2 ring-marigold"
@@ -84,7 +94,9 @@
       </svg>
       <span class="hidden sm:inline">Bag ({{ count() }})</span>
       @if (count()) {
-        <span class="absolute -top-2 -right-2 rounded-full bg-marigold px-1.5 text-xs font-bold sm:hidden">
+        <span
+          class="absolute -top-2 -right-2 rounded-full bg-marigold px-1.5 text-xs font-bold sm:hidden"
+        >
           {{ count() }}
         </span>
       }
@@ -134,7 +146,11 @@
       <div class="mt-5 flex flex-col gap-3 border-t border-line px-4 pt-6">
         @if (session.account(); as account) {
           <p class="break-words font-semibold">Hi, {{ account.firstName }}</p>
-          <button type="button" class="cursor-pointer self-start underline" (click)="session.logout(); menu.close()">
+          <button
+            type="button"
+            class="cursor-pointer self-start underline"
+            (click)="session.logout(); menu.close()"
+          >
             Log out
           </button>
         } @else {

@@ -5,13 +5,19 @@ import type { CartRepository } from '@domain/repositories';
 function isCartItem(value: unknown): value is CartItem {
   if (!value || typeof value !== 'object') return false;
   const { product, quantity } = value as CartItem;
-  return !!product &&
-    Number.isSafeInteger(product.id) && product.id > 0 &&
+  return (
+    !!product &&
+    Number.isSafeInteger(product.id) &&
+    product.id > 0 &&
     typeof product.name === 'string' &&
     typeof product.thumbnailUrl === 'string' &&
-    Number.isSafeInteger(product.priceInCents) && product.priceInCents >= 0 &&
+    Number.isSafeInteger(product.priceInCents) &&
+    product.priceInCents >= 0 &&
     Number.isSafeInteger(product.stock) &&
-    Number.isSafeInteger(quantity) && quantity > 0 && quantity <= product.stock;
+    Number.isSafeInteger(quantity) &&
+    quantity > 0 &&
+    quantity <= product.stock
+  );
 }
 
 @Injectable()

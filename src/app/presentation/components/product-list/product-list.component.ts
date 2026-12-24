@@ -31,12 +31,14 @@ export class ProductListComponent implements OnInit {
 
     this.status.set('loading');
     const offset = this.products().length;
-    this.getProducts.execute(offset, this.limit() ?? 12)
+    this.getProducts
+      .execute(offset, this.limit() ?? 12)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: ({ products, total }) => {
-          this.products.update(current => [...current, ...products]);
-          const done = this.limit() !== undefined || !products.length || this.products().length >= total;
+          this.products.update((current) => [...current, ...products]);
+          const done =
+            this.limit() !== undefined || !products.length || this.products().length >= total;
           this.status.set(done ? 'done' : 'ready');
         },
         error: () => this.status.set('error')

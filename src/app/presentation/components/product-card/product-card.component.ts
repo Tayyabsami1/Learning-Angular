@@ -5,9 +5,11 @@ import type { Product } from '@domain/entities';
 
 import { AddToCartComponent } from '@presentation/components/add-to-cart';
 
+import { ProductImageDirective } from '@presentation/directives';
+
 @Component({
   selector: 'app-product-card',
-  imports: [AddToCartComponent, CurrencyPipe, RouterLink],
+  imports: [ProductImageDirective, AddToCartComponent, CurrencyPipe, RouterLink],
   templateUrl: './product-card.component.html'
 })
 export class ProductCardComponent {

@@ -14,7 +14,7 @@ export const loggingInterceptor: HttpInterceptorFn = (request, next) => {
 
   return next(request).pipe(
     tap({
-      next: event => {
+      next: (event) => {
         if (event instanceof HttpResponse) log(event.status);
       },
       error: (error: unknown) => {

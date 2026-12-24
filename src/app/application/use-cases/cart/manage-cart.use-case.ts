@@ -8,16 +8,20 @@ export class ManageCartUseCase {
     return this.repository.load();
   }
 
-  setQuantity(items: readonly CartItem[], product: CartProduct, quantity: number): readonly CartItem[] {
+  setQuantity(
+    items: readonly CartItem[],
+    product: CartProduct,
+    quantity: number
+  ): readonly CartItem[] {
     if (!Number.isSafeInteger(quantity) || quantity < 0 || quantity > product.stock) return items;
 
     const existing = items.find((item) => item.product.id === product.id);
     if (quantity === 0) return this.save(items.filter((item) => item !== existing));
 
     const updated = { product, quantity };
-    return this.save(existing
-      ? items.map((item) => item === existing ? updated : item)
-      : [...items, updated]);
+    return this.save(
+      existing ? items.map((item) => (item === existing ? updated : item)) : [...items, updated]
+    );
   }
 
   clear(): readonly CartItem[] {
