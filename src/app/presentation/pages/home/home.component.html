@@ -1,10 +1,46 @@
 <section
-  class="grid items-center gap-8 rounded-card bg-plum p-8 text-canvas md:grid-cols-2 md:p-16"
+  class="shop-container grid overflow-hidden rounded-card bg-[#f2eafa] md:grid-cols-[45fr_55fr]"
 >
-  <div>
-    <span class="badge">Opening soon</span>
-    <h1 class="mt-5">Everyday<br />delights<span class="text-marigold">.</span></h1>
-    <p class="mt-5 text-lg text-lilac">Our first collection is on its way.</p>
+  <div class="self-center px-[8%] py-10 md:px-[11%] md:py-[10%]">
+    <p class="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em]">
+      <span class="h-px w-8 bg-current"></span>The debut collection
+    </p>
+    <h1 class="my-6 text-[clamp(3.5rem,6.6vw,6rem)] leading-[0.98] tracking-[-0.055em]">
+      Everyday<br /><em>delights.</em>
+    </h1>
+    <p class="max-w-[32ch] text-base text-muted lg:text-lg">
+      A little color, a touch of texture. Accessories to make the everyday yours.
+    </p>
+    <a routerLink="/" fragment="collection" class="btn mt-7 gap-4">
+      Explore the edit
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        aria-hidden="true"
+      >
+        <path d="M12 3v17m-7-7 7 7 7-7" />
+      </svg>
+    </a>
   </div>
-  <img class="mx-auto w-full max-w-sm" src="marigold-tote.svg" width="360" height="330" alt="" />
+  <img
+    class="h-full w-full object-cover"
+    src="marigold-edit.png"
+    width="1536"
+    height="1024"
+    fetchpriority="high"
+    alt="Plum handbag with a striped silk scarf and tortoiseshell sunglasses in golden sunlight"
+  />
+</section>
+
+<section id="collection" class="shop-container py-12 md:py-16" aria-labelledby="edit-title">
+  <div class="flex items-center gap-4">
+    <h2 id="edit-title" class="text-3xl md:text-4xl">Inside the edit</h2>
+    <img src="bloom.svg" width="28" height="28" alt="" />
+    <span class="h-px flex-1 bg-line"></span>
+  </div>
+  <app-product-list [limit]="4" />
 </section>

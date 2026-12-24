@@ -1,0 +1,150 @@
+<nav
+  class="shop-container grid grid-cols-[1fr_auto_1fr] items-center py-5 text-sm font-medium md:py-6"
+  aria-label="Main"
+>
+  <div class="flex items-center gap-5 xl:gap-8">
+    <button
+      type="button"
+      aria-label="Open navigation"
+      aria-haspopup="dialog"
+      aria-controls="shop-menu"
+      (click)="menu.showModal()"
+      class="-ml-2 cursor-pointer rounded-full p-2 hover:bg-lilac"
+    >
+      <svg
+        width="23"
+        height="23"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M3 6h18M3 12h18M3 18h12" />
+      </svg>
+    </button>
+    @for (link of links; track link.path) {
+      <a
+        class="hidden lg:block decoration-marigold decoration-2 underline-offset-8 hover:underline"
+        [routerLink]="link.path"
+        routerLinkActive="underline"
+        [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+        ariaCurrentWhenActive="page"
+        >{{ link.label }}</a
+      >
+    }
+  </div>
+  <a
+    routerLink="/"
+    class="flex items-center gap-1.5 font-display text-2xl font-semibold tracking-[-0.055em] sm:text-4xl"
+  >
+    <img src="bloom.svg" width="36" height="36" alt="" class="size-6 sm:size-9" /> Marigold
+  </a>
+  <div class="flex items-center justify-self-end gap-3 sm:gap-7">
+    <a
+      [routerLink]="token() ? '/profile' : '/login'"
+      class="flex items-center gap-2 hover:underline underline-offset-8"
+      [attr.aria-label]="token() ? 'Profile' : 'Sign in'"
+    >
+      <svg
+        width="21"
+        height="21"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.7"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="7" r="4" />
+        <path d="M4 21v-1a8 6 0 0 1 16 0v1" />
+      </svg>
+      <span class="hidden md:inline">{{ token() ? 'Profile' : 'Sign in' }}</span>
+    </a>
+    <a
+      routerLink="/cart"
+      routerLinkActive="underline"
+      class="relative flex items-center gap-2 hover:underline underline-offset-8"
+      [attr.aria-label]="'Shopping bag (' + count() + ')'"
+    >
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4 7h16l1 14H3L4 7Z" />
+        <path d="M8 10V6a4 4 0 0 1 8 0v4" />
+      </svg>
+      <span class="hidden sm:inline">Bag ({{ count() }})</span>
+      @if (count()) {
+        <span class="absolute -top-2 -right-2 rounded-full bg-marigold px-1.5 text-xs font-bold sm:hidden">
+          {{ count() }}
+        </span>
+      }
+    </a>
+  </div>
+</nav>
+
+<dialog
+  #menu
+  id="shop-menu"
+  aria-labelledby="menu-heading"
+  closedby="any"
+  class="m-0 h-dvh max-h-none w-[min(89vw,25rem)] bg-canvas text-plum backdrop:bg-plum/40"
+>
+  <div class="flex min-h-full flex-col p-7">
+    <div class="flex items-center justify-between border-b border-line pb-6">
+      <h2 class="flex items-center gap-2 text-3xl" id="menu-heading">
+        <img src="bloom.svg" width="30" height="30" alt="" />Marigold
+      </h2>
+      <button
+        class="size-10 cursor-pointer rounded-full bg-lilac text-2xl"
+        aria-label="Close navigation"
+        (click)="menu.close()"
+      >
+        ×
+      </button>
+    </div>
+    <nav aria-label="Sidebar" class="flex flex-col gap-1 py-6">
+      @for (link of links; track link.path) {
+        <a
+          [routerLink]="link.path"
+          (click)="menu.close()"
+          routerLinkActive="bg-lilac"
+          [routerLinkActiveOptions]="{ exact: link.path === '/' }"
+          ariaCurrentWhenActive="page"
+          class="rounded-xl px-4 py-3 font-display text-2xl hover:bg-lilac"
+          >{{ link.label }}</a
+        >
+      }
+      <a
+        routerLink="/cart"
+        (click)="menu.close()"
+        routerLinkActive="bg-lilac"
+        class="rounded-xl px-4 py-3 font-display text-2xl hover:bg-lilac"
+        >Shopping bag ({{ count() }})</a
+      >
+      <h3
+        class="mb-2 mt-6 border-t border-line px-4 pt-6 font-sans text-xs font-bold uppercase tracking-widest text-muted"
+      >
+        Account
+      </h3>
+      @if (!token()) {
+        <a routerLink="/login" (click)="menu.close()" class="px-4 py-2 hover:underline">Sign in</a>
+        <a routerLink="/register" (click)="menu.close()" class="px-4 py-2 hover:underline"
+          >Create an account</a
+        >
+      } @else {
+        <a routerLink="/profile" (click)="menu.close()" class="px-4 py-2 hover:underline"
+          >Profile</a
+        >
+      }
+      <a routerLink="/orders" (click)="menu.close()" class="px-4 py-2 hover:underline">My orders</a>
+    </nav>
+  </div>
+</dialog>

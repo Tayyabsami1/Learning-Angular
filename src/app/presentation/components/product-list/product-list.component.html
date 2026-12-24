@@ -1,0 +1,35 @@
+@if (products().length) {
+  <app-product-grid [products]="products()" />
+}
+
+@switch (status()) {
+  @case ('loading') {
+    <app-product-card-skeleton [count]="limit() ?? 4" />
+  }
+  @case ('error') {
+    <div class="shop-card mt-8 p-8 text-center">
+      <p role="alert" class="mb-4 text-sale">We couldn’t load the products.</p>
+      <button type="button" class="btn" (click)="loadMore()">Try again</button>
+    </div>
+  }
+  @case ('ready') {
+    <div class="mt-8 text-center">
+      <button
+        appInfiniteScroll
+        type="button"
+        class="btn"
+        (nearEnd)="loadMore()"
+        (click)="loadMore()"
+      >
+        Load more
+      </button>
+    </div>
+  }
+  @case ('done') {
+    @if (!products().length) {
+      <p role="status" class="mt-8 rounded-card bg-lilac/30 p-8 text-center">
+        No products are available right now.
+      </p>
+    }
+  }
+}

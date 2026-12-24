@@ -1,9 +1,11 @@
 import { Component } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { RouterOutlet } from '@angular/router';
+
+import { NavbarComponent } from '@presentation/components/navbar';
 
 @Component({
   selector: 'app-main-layout',
-  imports: [RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [RouterOutlet, NavbarComponent],
   templateUrl: './main-layout.component.html'
 })
 export class MainLayoutComponent {

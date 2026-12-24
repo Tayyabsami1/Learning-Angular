@@ -1,0 +1,22 @@
+@let item = product();
+@let count = quantity();
+
+<button
+  class="btn w-full"
+  type="button"
+  [disabled]="count >= item.stock"
+  (click)="cart.add(item)"
+>
+  <span aria-live="polite">
+    @if (item.stock === 0) {
+      Out of stock
+    } @else if (count >= item.stock) {
+      Limit reached · {{ count }} in bag
+    } @else if (count) {
+      Add another · {{ count }} in bag
+    } @else {
+      Add to bag
+    }
+  </span>
+  <span class="sr-only"> — {{ item.name }}</span>
+</button>
