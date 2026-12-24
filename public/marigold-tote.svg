@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 330" aria-hidden="true">
+<defs><pattern id="stripe" width="42" height="42" patternUnits="userSpaceOnUse"><rect width="42" height="42" fill="#fcf9f3"/><rect width="21" height="42" fill="#ffca52"/></pattern></defs>
+<circle cx="181" cy="165" r="155" fill="#e7dcfa"/>
+<g transform="rotate(10 180 165)"><path d="M126 136V87a54 54 0 0 1 108 0v49" stroke="#40204c" stroke-width="21" fill="none"/><path d="M126 136V87a54 54 0 0 1 108 0v49" stroke="#ffca52" stroke-width="13" fill="none"/>
+<path d="M73 109H287L305 269Q305 286 285 286H75Q55 286 55 269Z" fill="url(#stripe)" stroke="#40204c" stroke-width="5"/>
+<path d="M74 126H286" stroke="#40204c" stroke-width="2" stroke-dasharray="5 4"/>
+<g fill="#40204c" transform="translate(180 201)"><ellipse rx="21" ry="56"/><ellipse rx="21" ry="56" transform="rotate(45)"/><ellipse rx="21" ry="56" transform="rotate(90)"/><ellipse rx="21" ry="56" transform="rotate(135)"/><circle r="16" fill="#fcf9f3"/></g></g>
+<path fill="#ffca52" d="M310 3Q313 42 350 46Q313 50 310 89Q307 50 270 46Q307 42 310 3M26 175Q28 202 52 204Q28 206 26 233Q24 206 0 204Q24 202 26 175"/>
+</svg>
