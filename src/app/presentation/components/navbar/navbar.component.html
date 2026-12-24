@@ -1,5 +1,5 @@
 <nav
-  class="shop-container grid grid-cols-[1fr_auto_1fr] items-center py-5 text-sm font-medium md:py-6"
+  class="shop-container grid grid-cols-[auto_1fr_auto] items-center py-5 text-sm font-medium md:grid-cols-[1fr_auto_1fr] md:py-6"
   aria-label="Main"
 >
   <div class="flex items-center gap-5 xl:gap-8">
@@ -37,30 +37,32 @@
   </div>
   <a
     routerLink="/"
-    class="flex items-center gap-1.5 font-display text-2xl font-semibold tracking-[-0.055em] sm:text-4xl"
+    class="flex items-center gap-1.5 justify-self-start font-display text-xl font-semibold tracking-[-0.055em] min-[380px]:text-2xl sm:text-4xl"
   >
-    <img src="bloom.svg" width="36" height="36" alt="" class="size-6 sm:size-9" /> Marigold
+    <img src="bloom.svg" width="36" height="36" alt="" class="hidden size-6 min-[380px]:block sm:size-9" /> Marigold
   </a>
-  <div class="flex items-center justify-self-end gap-3 sm:gap-7">
-    <a
-      [routerLink]="token() ? '/profile' : '/login'"
-      class="flex items-center gap-2 hover:underline underline-offset-8"
-      [attr.aria-label]="token() ? 'Profile' : 'Sign in'"
-    >
-      <svg
-        width="21"
-        height="21"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.7"
-        aria-hidden="true"
+  <div class="flex items-center justify-self-end gap-2 text-xs min-[380px]:gap-3 sm:gap-5 sm:text-sm">
+    @if (session.account(); as account) {
+      <span class="hidden max-w-24 truncate xl:inline">Hi, {{ account.firstName }}</span>
+      <button type="button" (click)="session.logout()" class="cursor-pointer hover:underline">
+        Log out
+      </button>
+    } @else {
+      <a
+        routerLink="/login"
+        routerLinkActive="underline"
+        ariaCurrentWhenActive="page"
+        class="whitespace-nowrap py-2 underline-offset-4 hover:underline"
+      >Log in</a>
+      <a
+        routerLink="/signup"
+        routerLinkActive="ring-2 ring-marigold"
+        ariaCurrentWhenActive="page"
+        class="whitespace-nowrap rounded-full bg-plum px-3 py-2 text-canvas hover:bg-plum-hover sm:px-4"
       >
-        <circle cx="12" cy="7" r="4" />
-        <path d="M4 21v-1a8 6 0 0 1 16 0v1" />
-      </svg>
-      <span class="hidden md:inline">{{ token() ? 'Profile' : 'Sign in' }}</span>
-    </a>
+        Sign up
+      </a>
+    }
     <a
       routerLink="/cart"
       routerLinkActive="underline"
@@ -129,22 +131,17 @@
         class="rounded-xl px-4 py-3 font-display text-2xl hover:bg-lilac"
         >Shopping bag ({{ count() }})</a
       >
-      <h3
-        class="mb-2 mt-6 border-t border-line px-4 pt-6 font-sans text-xs font-bold uppercase tracking-widest text-muted"
-      >
-        Account
-      </h3>
-      @if (!token()) {
-        <a routerLink="/login" (click)="menu.close()" class="px-4 py-2 hover:underline">Sign in</a>
-        <a routerLink="/register" (click)="menu.close()" class="px-4 py-2 hover:underline"
-          >Create an account</a
-        >
-      } @else {
-        <a routerLink="/profile" (click)="menu.close()" class="px-4 py-2 hover:underline"
-          >Profile</a
-        >
-      }
-      <a routerLink="/orders" (click)="menu.close()" class="px-4 py-2 hover:underline">My orders</a>
+      <div class="mt-5 flex flex-col gap-3 border-t border-line px-4 pt-6">
+        @if (session.account(); as account) {
+          <p class="break-words font-semibold">Hi, {{ account.firstName }}</p>
+          <button type="button" class="cursor-pointer self-start underline" (click)="session.logout(); menu.close()">
+            Log out
+          </button>
+        } @else {
+          <a routerLink="/login" (click)="menu.close()" class="py-2 hover:underline">Log in</a>
+          <a routerLink="/signup" (click)="menu.close()" class="btn">Sign up</a>
+        }
+      </div>
     </nav>
   </div>
 </dialog>

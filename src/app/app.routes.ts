@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { MainLayoutComponent } from '@presentation/layouts';
 
 const preview = () => import('@presentation/pages/preview').then((page) => page.PreviewComponent);
+const auth = () => import('@presentation/pages/auth').then((page) => page.AuthComponent);
 
 export const routes: Routes = [
   {
@@ -35,6 +36,21 @@ export const routes: Routes = [
           description:
             'Marigold started with a love of small details. For our first collection, we paired a plum handbag with a striped scarf and tortoiseshell sunglasses. Three pieces to take from a morning coffee to a late lunch.'
         }
+      },
+      {
+        path: 'login',
+        title: 'Log in | Marigold',
+        loadComponent: auth
+      },
+      {
+        path: 'signup',
+        title: 'Sign up | Marigold',
+        loadComponent: auth
+      },
+      {
+        path: 'register',
+        redirectTo: 'signup',
+        pathMatch: 'full'
       },
       {
         path: 'cart',
