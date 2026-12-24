@@ -1,1 +1,151 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss' source('./');
+
+@font-face {
+  font-family: 'DM Sans Variable';
+  src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Fraunces Variable';
+  src: url('@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* Plum & Marigold. These tokens also generate utilities like bg-plum and font-display. */
+@theme static {
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+
+  --color-canvas: #fcf9f3;
+  --color-surface: #ffffff;
+  --color-ink: #261b2b;
+  --color-muted: #6b5c70;
+  --color-line: #e5dce5;
+  --color-plum: #40204c;
+  --color-plum-hover: #5c306a;
+  --color-lilac: #e7dcfa;
+  --color-marigold: #ffca52;
+  --color-sale: #a6323c;
+  --color-success: #22644c;
+
+  --radius-card: 1.25rem;
+  --shadow-card: 0 8px 28px rgb(64 32 76 / 0.08);
+}
+
+@layer base {
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 550;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+  }
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+  }
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  ::selection {
+    background: var(--color-marigold);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-plum);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 4px var(--color-surface);
+  }
+}
+
+@layer components {
+  .shop-container {
+    width: min(80rem, 100% - clamp(2rem, 8vw, 8rem));
+    margin-inline: auto;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    min-height: 2.875rem;
+    padding: 0.625rem 1.5rem;
+    border-radius: 999px;
+    background: var(--color-plum);
+    color: var(--color-surface);
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: var(--color-plum-hover);
+  }
+
+  .btn-accent {
+    background: var(--color-marigold);
+    color: var(--color-ink);
+  }
+
+  .btn-accent:hover:not(:disabled) {
+    background: #ffb92b;
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .shop-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  .field {
+    width: 100%;
+    min-height: 2.875rem;
+    padding: 0.625rem 1rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-muted);
+    border-radius: 0.75rem;
+  }
+
+  .field[aria-invalid='true'] {
+    border-color: var(--color-sale);
+  }
+
+  .badge {
+    display: inline-flex;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: var(--color-lilac);
+    color: var(--color-plum);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn {
+      transition: background-color 160ms ease;
+    }
+  }
+}
