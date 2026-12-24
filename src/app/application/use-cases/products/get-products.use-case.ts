@@ -1,11 +1,11 @@
 import type { Observable } from 'rxjs';
-import type { Product } from '@domain/entities';
+import type { ProductPage } from '@domain/entities';
 import type { ProductRepository } from '@domain/repositories';
 
 export class GetProductsUseCase {
   constructor(private readonly repository: ProductRepository) {}
 
-  execute(): Observable<readonly Product[]> {
-    return this.repository.getProducts();
+  execute(offset: number, limit: number): Observable<ProductPage> {
+    return this.repository.getProducts(offset, limit);
   }
 }

@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { catchError, map, of, throwError, type Observable } from 'rxjs';
 
-import type { Product } from '@domain/entities';
+import type { Product, ProductPage } from '@domain/entities';
 import type { ProductRepository } from '@domain/repositories';
 import type { ProductDto, ProductListResponseDto } from '@infrastructure/dtos';
 import { toProduct } from '@infrastructure/mappers';
@@ -13,15 +13,21 @@ export class ProductApiRepository implements ProductRepository {
   private readonly http = inject(HttpClient);
   private readonly productsUrl = `${environment.apiBaseUrl}/products`;
 
-  getProducts(): Observable<readonly Product[]> {
+  getProducts(offset: number, limit: number): Observable<ProductPage> {
     return this.http
       .get<ProductListResponseDto>(this.productsUrl, {
         params: {
-          limit: 0,
+          limit,
+          skip: offset,
           select: 'id,title,description,price,stock,thumbnail,images'
         }
       })
-      .pipe(map((response) => response.products.map(toProduct)));
+      .pipe(
+        map((response) => ({
+          products: response.products.map(toProduct),
+          total: response.total
+        }))
+      );
   }
 
   getProductById(id: Product['id']): Observable<Product | null> {

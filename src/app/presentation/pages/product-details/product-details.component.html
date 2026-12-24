@@ -1,24 +1,49 @@
-<section class="shop-container py-8">
-  <a class="hover:underline" routerLink="/products">← All products</a>
-  @if (product(); as piece) {
-    <div class="mt-6 grid items-center gap-10 md:grid-cols-2">
-      <div class="aspect-[3/2] overflow-hidden rounded-card">
-        <img
-          class="size-full object-cover"
-          src="marigold-edit.png"
-          [alt]="piece.name"
-          [style.transform-origin]="piece.origin"
-          [style.transform]="piece.zoom"
-        />
+<section class="shop-container pb-12 pt-4 md:pb-20">
+  <a class="inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
+     routerLink="/products">
+    <span aria-hidden="true">←</span> All products
+  </a>
+
+  @let result = state();
+  @switch (result.status) {
+    @case ('loading') {
+      <app-product-details-skeleton />
+    }
+    @case ('ready') {
+      @let product = result.product;
+      <div class="mt-6 grid gap-8 md:grid-cols-2 md:gap-12 lg:gap-16">
+        <app-product-gallery [product]="product" />
+        <div class="min-w-0 md:pt-8 lg:pt-14">
+          <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest">
+            <img src="bloom.svg" width="20" height="20" alt="" /> Marigold collection
+          </p>
+          <h1 class="my-5 break-words text-4xl lg:text-6xl">{{ product.name }}</h1>
+          <div class="flex flex-wrap items-center gap-4">
+            <p class="text-2xl font-semibold">{{ product.priceInCents / 100 | currency: 'USD' }}</p>
+            @if (product.stock > 0) {
+              <span class="badge bg-success/10 text-success">In stock · {{ product.stock }} available</span>
+            } @else {
+              <span class="badge bg-sale/10 text-sale">Out of stock</span>
+            }
+          </div>
+          <p class="mt-7 max-w-prose border-t border-line pt-6 leading-relaxed text-muted lg:text-lg">
+            {{ product.description }}
+          </p>
+        </div>
       </div>
-      <div>
-        <span class="badge">Coming soon</span>
-        <h1 class="my-5 text-5xl">{{ piece.name }}</h1>
-        <p class="font-semibold">{{ piece.detail }}</p>
-        <p class="mt-3 max-w-prose text-muted">{{ piece.description }}</p>
+    }
+    @case ('missing') {
+      <div class="mt-6 rounded-card bg-lilac/40 px-6 py-16 text-center" role="status">
+        <h1 class="text-4xl">Product not found</h1>
+        <p class="my-5 text-muted">This product is unavailable or the link is incorrect.</p>
+        <a routerLink="/products" class="btn">Browse products</a>
       </div>
-    </div>
-  } @else {
-    <h1 class="my-10 text-5xl">Product not found</h1>
+    }
+    @case ('error') {
+      <div class="shop-card mt-6 px-6 py-16 text-center">
+        <h1 class="text-4xl" role="alert">We couldn’t load this product.</h1>
+        <button type="button" class="btn mt-6" (click)="retry.next()">Try again</button>
+      </div>
+    }
   }
 </section>

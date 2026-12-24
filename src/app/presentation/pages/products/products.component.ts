@@ -1,21 +1,9 @@
-import { Component, inject } from '@angular/core';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { GetProductsUseCase } from '@application/use-cases/products';
-import { ProductGridComponent } from '@presentation/components/product-grid';
+import { Component } from '@angular/core';
+import { ProductListComponent } from '@presentation/components/product-list';
 
 @Component({
   selector: 'app-products',
-  imports: [ProductGridComponent],
-  template: `
-    <section class="shop-container py-10">
-      <p class="mb-3 text-xs font-bold uppercase tracking-widest">The debut collection</p>
-      <h1>All products</h1>
-      <app-product-grid [products]="products()" />
-    </section>
-  `
+  imports: [ProductListComponent],
+  templateUrl: './products.component.html'
 })
-export class ProductsComponent {
-  private readonly getProducts = inject(GetProductsUseCase);
-
-  protected readonly products = toSignal(this.getProducts.execute(), { initialValue: [] });
-}
+export class ProductsComponent {}

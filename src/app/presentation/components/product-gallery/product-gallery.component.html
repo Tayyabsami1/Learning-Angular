@@ -1,0 +1,28 @@
+<div class="grid aspect-square place-items-center overflow-hidden rounded-card bg-lilac/30 p-6">
+  @if (activeImage(); as image) {
+    <img
+      class="size-full min-h-0 object-contain"
+      [src]="image"
+      [alt]="product().name + ', view ' + (images().indexOf(image) + 1)"
+      (error)="imageFailed(image)"
+    />
+  } @else {
+    <p class="text-muted">Image unavailable</p>
+  }
+</div>
+
+@if (images().length > 1) {
+  <div class="mt-4 flex flex-wrap gap-3" role="group" aria-label="Product images">
+    @for (url of images(); track url; let i = $index) {
+      <button
+        type="button"
+        class="size-16 cursor-pointer rounded-xl border-2 border-line bg-surface p-1 hover:bg-lilac/30 aria-pressed:border-plum md:size-20"
+        [attr.aria-label]="'Show image ' + (i + 1) + ' of ' + images().length"
+        [attr.aria-pressed]="url === activeImage()"
+        (click)="selected.set(url)"
+      >
+        <img class="size-full object-contain" [src]="url" alt="" (error)="imageFailed(url)" />
+      </button>
+    }
+  </div>
+}
