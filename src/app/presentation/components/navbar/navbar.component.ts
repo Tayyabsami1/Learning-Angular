@@ -3,6 +3,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationStart, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthSession } from '@infrastructure/services';
 
+import { CartService } from '@presentation/services';
+
 @Component({
   selector: 'app-navbar',
   imports: [RouterLink, RouterLinkActive],
@@ -11,6 +13,7 @@ import { AuthSession } from '@infrastructure/services';
 })
 export class NavbarComponent {
   private readonly drawer = viewChild<ElementRef<HTMLDialogElement>>('menu');
+  protected readonly count = inject(CartService).count;
   protected readonly token = inject(AuthSession).accessToken;
   protected readonly links = [
     { path: '/', label: 'Home' },

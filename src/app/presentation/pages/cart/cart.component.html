@@ -1,0 +1,78 @@
+<section class="shop-container pb-16 pt-6">
+  <a routerLink="/products" class="text-sm font-semibold underline-offset-4 hover:underline">
+    ← Continue shopping
+  </a>
+
+  @if (cart.items().length) {
+    <div class="my-8 flex flex-wrap items-center justify-between gap-4">
+      <h1 class="text-4xl md:text-6xl">Shopping bag</h1>
+      <button type="button" class="cursor-pointer text-sm underline underline-offset-4"
+        (click)="confirmClear.showModal()">Clear bag</button>
+    </div>
+
+    <div class="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <ul class="divide-y divide-line border-y border-line">
+        @for (item of cart.items(); track item.product.id) {
+          @let product = item.product;
+          <li class="flex gap-4 py-6 sm:gap-6">
+            <a [routerLink]="['/products', product.id]" [attr.aria-label]="product.name"
+              class="size-20 shrink-0 rounded-2xl bg-lilac/40 p-2 sm:size-32">
+              <img [src]="product.thumbnailUrl" alt="" class="size-full object-contain" />
+            </a>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap justify-between gap-2">
+                <a [routerLink]="['/products', product.id]" class="flex-1 basis-40 font-display text-xl hover:underline">
+                  {{ product.name }}
+                </a>
+                <strong>{{ (product.priceInCents * item.quantity) / 100 | currency: 'USD' }}</strong>
+              </div>
+              <p class="mt-1 text-sm text-muted">{{ product.priceInCents / 100 | currency: 'USD' }} each</p>
+              <div class="mt-4 flex flex-wrap items-center gap-4">
+                <div role="group" [attr.aria-label]="'Quantity for ' + product.name"
+                  class="flex items-center rounded-full border border-line bg-surface">
+                  <button type="button" class="size-10 cursor-pointer disabled:cursor-default disabled:opacity-40"
+                    [disabled]="item.quantity <= 1" [attr.aria-label]="'Decrease quantity of ' + product.name"
+                    (click)="cart.decrease(item)">−</button>
+                  <span class="min-w-6 text-center font-semibold">{{ item.quantity }}</span>
+                  <button type="button" class="size-10 cursor-pointer disabled:cursor-default disabled:opacity-40"
+                    [disabled]="item.quantity >= product.stock" [attr.aria-label]="'Increase quantity of ' + product.name"
+                    (click)="cart.add(product)">+</button>
+                </div>
+                <button type="button" class="cursor-pointer text-sm text-muted underline underline-offset-4 hover:text-sale"
+                  [attr.aria-label]="'Remove ' + product.name" (click)="cart.remove(item)">Remove</button>
+              </div>
+              @if (item.quantity >= product.stock) {
+                <p class="mt-2 text-sm text-muted">Maximum available quantity reached.</p>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+
+      <aside class="rounded-card bg-lilac/50 p-6 md:p-8">
+        <h2 class="text-3xl">Order summary</h2>
+        <div class="mt-6 flex justify-between border-t border-plum/15 pt-5 font-semibold" aria-live="polite">
+          <span>Subtotal ({{ cart.count() }})</span>
+          <span>{{ cart.totalInCents() / 100 | currency: 'USD' }}</span>
+        </div>
+        <a class="btn mt-6 w-full" routerLink="/checkout">Checkout →</a>
+      </aside>
+    </div>
+
+    <dialog #confirmClear aria-labelledby="clear-heading"
+      class="m-auto w-[min(90%,26rem)] rounded-card bg-canvas p-7 text-plum backdrop:bg-plum/40">
+      <h2 class="text-3xl" id="clear-heading">Clear shopping bag?</h2>
+      <p class="my-5 text-muted">This removes every item from your bag.</p>
+      <div class="flex flex-wrap items-center justify-end gap-5">
+        <button type="button" class="cursor-pointer" (click)="confirmClear.close()">Cancel</button>
+        <button type="button" class="btn" (click)="confirmClear.close(); cart.clear()">Clear bag</button>
+      </div>
+    </dialog>
+  } @else {
+    <div class="mt-8 rounded-card bg-lilac/40 px-6 py-20 text-center">
+      <img class="mx-auto mb-6" src="bloom.svg" width="52" height="52" alt="" />
+      <h1 class="text-4xl md:text-5xl">Your bag is empty</h1>
+      <a class="btn mt-7" routerLink="/products">Browse products →</a>
+    </div>
+  }
+</section>

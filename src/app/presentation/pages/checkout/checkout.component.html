@@ -1,0 +1,111 @@
+<section class="shop-container pb-16 pt-6">
+  @if (confirmation(); as receipt) {
+    <div class="rounded-card bg-lilac/40 px-6 py-16 text-center" role="status">
+      <img class="mx-auto mb-6" src="bloom.svg" width="56" height="56" alt="" />
+      <h1 class="text-4xl md:text-5xl">Demo order confirmed</h1>
+      <p class="mt-5 font-semibold">
+        {{ receipt.reference }} · {{ receipt.totalInCents / 100 | currency: 'USD' }}
+      </p>
+      <p class="mt-2 text-muted">No payment was taken and nothing will be shipped.</p>
+      <a class="btn mt-7" routerLink="/products">Continue shopping</a>
+    </div>
+  } @else if (!cart.items().length) {
+    <div class="rounded-card bg-lilac/40 px-6 py-16 text-center">
+      <h1 class="text-4xl">Your bag is empty</h1>
+      <p class="mt-4 text-muted">Add a product to your bag before checking out.</p>
+      <a class="btn mt-7" routerLink="/products">Browse products</a>
+    </div>
+  } @else {
+    <a routerLink="/cart" class="text-sm font-semibold underline-offset-4 hover:underline">
+      ← Back to bag
+    </a>
+    <h1 class="mt-7 text-4xl md:text-6xl">Guest checkout</h1>
+    <p class="mt-3 text-muted">Demo order only. Use sample details. All fields are required.</p>
+
+    <form
+      #checkout
+      [formGroup]="form"
+      (ngSubmit)="submit(checkout)"
+      [attr.aria-busy]="submitting()"
+      class="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_24rem]"
+    >
+      <div class="shop-card space-y-8 p-5 sm:p-8">
+        <fieldset formGroupName="customer" [disabled]="submitting()">
+          <legend class="mb-5 font-display text-2xl">Contact information</legend>
+          @let customer = form.controls.customer.controls;
+          @let nameInvalid = customer.fullName.touched && customer.fullName.invalid;
+          @let emailInvalid = customer.email.touched && customer.email.invalid;
+
+          <label for="fullName" class="text-sm font-semibold">Full name</label>
+          <input id="fullName" class="field mt-1" formControlName="fullName" autocomplete="name"
+            required [attr.aria-invalid]="nameInvalid" [attr.aria-describedby]="nameInvalid ? 'name-error' : null" />
+          @if (nameInvalid) {
+            <p id="name-error" class="mt-1 text-sm text-sale">Enter your full name.</p>
+          }
+
+          <label for="email" class="mt-5 block text-sm font-semibold">Email address</label>
+          <input id="email" class="field mt-1" type="email" formControlName="email" autocomplete="email"
+            required [attr.aria-invalid]="emailInvalid" [attr.aria-describedby]="emailInvalid ? 'email-error' : null" />
+          @if (emailInvalid) {
+            <p id="email-error" class="mt-1 text-sm text-sale">Enter a valid email address.</p>
+          }
+        </fieldset>
+
+        <fieldset formGroupName="shipping" [disabled]="submitting()">
+          <legend class="mb-5 font-display text-2xl">Shipping address</legend>
+          <div class="grid gap-5 sm:grid-cols-2">
+            @for (field of shippingFields; track field.key) {
+              @let control = form.controls.shipping.controls[field.key];
+              @let invalid = control.touched && control.invalid;
+              <div [class]="field.key === 'address' || field.key === 'country' ? 'sm:col-span-2' : ''">
+                <label [for]="field.key" class="text-sm font-semibold">{{ field.label }}</label>
+                <input
+                  class="field mt-1"
+                  [id]="field.key"
+                  [formControlName]="field.key"
+                  [attr.autocomplete]="field.autocomplete"
+                  [attr.aria-invalid]="invalid"
+                  [attr.aria-describedby]="invalid ? field.key + '-error' : null"
+                  required
+                />
+                @if (invalid) {
+                  <p [id]="field.key + '-error'" class="mt-1 text-sm text-sale">
+                    {{ field.label }} is required.
+                  </p>
+                }
+              </div>
+            }
+          </div>
+        </fieldset>
+      </div>
+
+      <aside class="rounded-card bg-lilac/50 p-5 sm:p-7">
+        <h2 class="text-3xl">Order summary</h2>
+        <ul class="my-5 divide-y divide-plum/10">
+          @for (item of cart.items(); track item.product.id) {
+            <li class="flex items-center gap-3 py-3">
+              <img [src]="item.product.thumbnailUrl" alt="" class="size-14 rounded-xl bg-surface object-contain p-1" />
+              <div class="min-w-0 flex-1 text-sm">
+                <p class="break-words font-semibold">{{ item.product.name }}</p>
+                <p class="text-muted">Qty {{ item.quantity }}</p>
+              </div>
+              <span class="text-sm font-semibold">
+                {{ (item.product.priceInCents * item.quantity) / 100 | currency: 'USD' }}
+              </span>
+            </li>
+          }
+        </ul>
+        <div class="flex justify-between border-t border-plum/15 pt-5 text-lg font-bold">
+          <span>Total ({{ cart.count() }})</span>
+          <span>{{ cart.totalInCents() / 100 | currency: 'USD' }}</span>
+        </div>
+        @if (failed()) {
+          <p role="alert" class="mt-4 text-sale">Your order wasn’t placed. Check your bag and try again.</p>
+        }
+        <button type="submit" class="btn mt-6 w-full" [disabled]="submitting()">
+          {{ submitting() ? 'Placing order…' : 'Place demo order' }}
+        </button>
+      </aside>
+    </form>
+  }
+</section>

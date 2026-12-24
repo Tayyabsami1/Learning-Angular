@@ -29,6 +29,12 @@
           <p class="mt-7 max-w-prose border-t border-line pt-6 leading-relaxed text-muted lg:text-lg">
             {{ product.description }}
           </p>
+          <div class="mt-8 max-w-sm">
+            <app-add-to-cart [product]="product" />
+            <a routerLink="/cart" class="mt-4 block text-center font-semibold underline-offset-4 hover:underline">
+              View shopping bag →
+            </a>
+          </div>
         </div>
       </div>
     }
