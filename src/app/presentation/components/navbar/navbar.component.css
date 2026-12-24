@@ -1,0 +1,11 @@
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: slide-in 220ms ease-out;
+  }
+
+  @keyframes slide-in {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+}

@@ -1,0 +1,19 @@
+<div class="mt-8 grid gap-8 md:grid-cols-3">
+  @for (piece of pieces; track piece.id) {
+    <a [routerLink]="['/products', piece.id]" class="group rounded-2xl">
+      <div class="aspect-[3/2] overflow-hidden rounded-2xl">
+        <img
+          class="size-full object-cover"
+          src="marigold-edit.png"
+          alt=""
+          [style.transform-origin]="piece.origin"
+          [style.transform]="piece.zoom"
+        />
+      </div>
+      <h3 class="mt-5 group-hover:underline underline-offset-4">
+        {{ piece.name }} <span aria-hidden="true">↗</span>
+      </h3>
+      <p class="mt-2 text-muted">{{ piece.detail }}</p>
+    </a>
+  }
+</div>

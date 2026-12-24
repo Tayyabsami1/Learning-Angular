@@ -1,36 +1,27 @@
-<div class="flex min-h-dvh flex-col">
-  <header class="border-b border-line">
-    <nav class="shop-container flex items-center justify-between py-5 text-plum" aria-label="Main">
-      <a
-        routerLink="/"
-        class="flex items-center gap-2 font-display text-3xl font-semibold tracking-tight"
-      >
-        <svg width="32" height="32" viewBox="-16 -16 32 32" aria-hidden="true" fill="currentColor">
-          <ellipse rx="6" ry="16" />
-          <ellipse rx="6" ry="16" transform="rotate(45)" />
-          <ellipse rx="6" ry="16" transform="rotate(90)" />
-          <ellipse rx="6" ry="16" transform="rotate(135)" />
-          <circle r="5" class="fill-marigold" />
-        </svg>
-        Marigold
-      </a>
-      <a
-        routerLink="/"
-        routerLinkActive="underline"
-        [routerLinkActiveOptions]="{ exact: true }"
-        ariaCurrentWhenActive="page"
-        class="font-semibold decoration-marigold decoration-4 underline-offset-8"
-      >
-        Home
-      </a>
-    </nav>
+<div class="flex min-h-dvh flex-col text-plum">
+  <header #top tabindex="-1" class="focus:outline-none">
+    <p
+      class="flex items-center justify-center gap-3 bg-plum py-2 text-xs font-medium tracking-wide text-canvas"
+    >
+      <img src="bloom.svg" width="14" height="14" alt="" />
+      Opening soon · Preview our first collection
+      <img src="bloom.svg" width="14" height="14" alt="" />
+    </p>
+    <app-navbar />
   </header>
-
-  <main class="shop-container flex-1 py-8 md:py-12">
+  <main class="flex-1">
     <router-outlet />
   </main>
-
-  <footer class="border-t border-line py-5 text-sm text-muted">
-    <div class="shop-container">© {{ year }} Marigold</div>
+  <footer class="bg-plum text-canvas">
+    <div class="shop-container flex items-center justify-between py-7 text-sm">
+      <span>© {{ year }} Marigold</span>
+      <button
+        type="button"
+        class="cursor-pointer hover:underline"
+        (click)="top.focus({ preventScroll: true }); top.scrollIntoView()"
+      >
+        Back to top ↑
+      </button>
+    </div>
   </footer>
 </div>

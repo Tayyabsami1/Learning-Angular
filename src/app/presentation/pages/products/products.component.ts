@@ -1,0 +1,15 @@
+import { Component } from '@angular/core';
+import { ProductGridComponent } from '@presentation/components/product-grid';
+
+@Component({
+  selector: 'app-products',
+  imports: [ProductGridComponent],
+  template: `
+    <section class="shop-container py-10">
+      <p class="mb-3 text-xs font-bold uppercase tracking-widest">The debut collection</p>
+      <h1>All products</h1>
+      <app-product-grid />
+    </section>
+  `
+})
+export class ProductsComponent {}
