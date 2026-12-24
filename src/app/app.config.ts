@@ -6,7 +6,13 @@ import { routes } from './app.routes';
 import { GetProductByIdUseCase, GetProductsUseCase } from '@application/use-cases/products';
 import { ManageCartUseCase } from '@application/use-cases/cart';
 import { PlaceOrderUseCase } from '@application/use-cases/checkout';
-import { CartRepository, OrderRepository, ProductRepository } from '@domain/repositories';
+import { AuthenticateUseCase } from '@application/use-cases/auth';
+import {
+  AuthRepository,
+  CartRepository,
+  OrderRepository,
+  ProductRepository
+} from '@domain/repositories';
 import {
   authInterceptor,
   errorInterceptor,
@@ -14,6 +20,7 @@ import {
   loggingInterceptor
 } from '@infrastructure/interceptors';
 import {
+  LocalAuthRepository,
   LocalCartRepository,
   MockOrderRepository,
   ProductApiRepository
@@ -30,6 +37,11 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(
       withInterceptors([loadingInterceptor, errorInterceptor, loggingInterceptor, authInterceptor])
     ),
+    { provide: AuthRepository, useClass: LocalAuthRepository },
+    {
+      provide: AuthenticateUseCase,
+      useFactory: () => new AuthenticateUseCase(inject(AuthRepository))
+    },
     { provide: CartRepository, useClass: LocalCartRepository },
     { provide: OrderRepository, useClass: MockOrderRepository },
     {

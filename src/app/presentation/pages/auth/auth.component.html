@@ -1,0 +1,104 @@
+<section class="shop-container py-8 md:py-14">
+  <div class="shop-card mx-auto max-w-md p-6 sm:p-9">
+    <img src="bloom.svg" width="40" height="40" alt="" class="mb-5" />
+    @if (session.account(); as account) {
+      <h1 class="break-words text-4xl">Hello, {{ account.firstName }}</h1>
+      <p class="my-4">You’re logged in as {{ account.username }}.</p>
+      <button type="button" class="btn" (click)="session.logout()">Log out</button>
+    } @else {
+      <h1 class="text-4xl">{{ signup ? 'Create an account' : 'Welcome back' }}</h1>
+      <p class="mt-3 text-sm text-muted">
+        Demo accounts are saved only in this browser. Use a fictitious name and a practice password.
+      </p>
+      @let fields = form.controls;
+      <form [formGroup]="form" (ngSubmit)="submit()" class="mt-6">
+        <fieldset [disabled]="busy()" class="space-y-4">
+          @if (signup) {
+            <div>
+              <label for="firstName" class="text-sm font-semibold">First name</label>
+              <input
+                class="field mt-1"
+                id="firstName"
+                formControlName="firstName"
+                maxlength="40"
+                autocomplete="off"
+                required
+                [attr.aria-invalid]="fields.firstName.touched && fields.firstName.invalid"
+              />
+              @if (fields.firstName.touched && fields.firstName.invalid) {
+                <p role="alert" class="text-sm text-sale">Enter your first name.</p>
+              }
+            </div>
+          }
+          <div>
+            <label for="username" class="text-sm font-semibold">Username</label>
+            <input
+              class="field mt-1"
+              id="username"
+              formControlName="username"
+              autocomplete="username"
+              autocapitalize="none"
+              required
+              [attr.aria-invalid]="fields.username.touched && fields.username.invalid"
+            />
+            @if (fields.username.touched && fields.username.invalid) {
+              <p role="alert" class="text-sm text-sale">
+                Use 3–32 letters, numbers or underscores.
+              </p>
+            }
+          </div>
+          <div>
+            <label for="password" class="text-sm font-semibold">Password</label>
+            <input
+              class="field mt-1"
+              id="password"
+              formControlName="password"
+              type="password"
+              [attr.autocomplete]="signup ? 'new-password' : 'current-password'"
+              required
+              [attr.aria-invalid]="fields.password.touched && fields.password.invalid"
+            />
+            @if (fields.password.touched && fields.password.invalid) {
+              <p role="alert" class="text-sm text-sale">Use at least 8 characters.</p>
+            }
+          </div>
+          @if (signup) {
+            @let mismatch =
+              fields.confirmation.touched &&
+              (fields.confirmation.invalid || fields.confirmation.value !== fields.password.value);
+            <div>
+              <label for="confirmation" class="text-sm font-semibold">Confirm password</label>
+              <input
+                class="field mt-1"
+                id="confirmation"
+                formControlName="confirmation"
+                type="password"
+                autocomplete="new-password"
+                required
+                [attr.aria-invalid]="mismatch"
+              />
+              @if (mismatch) {
+                <p role="alert" class="text-sm text-sale">Enter the same password again.</p>
+              }
+            </div>
+          }
+          @if (error()) {
+            <p role="alert" class="text-sm text-sale">{{ error() }}</p>
+          }
+          <button class="btn w-full" type="submit" [disabled]="busy()">
+            {{ busy() ? 'Please wait…' : signup ? 'Sign up' : 'Log in' }}
+          </button>
+        </fieldset>
+      </form>
+      <p class="mt-6 text-center text-sm">
+        {{ signup ? 'Already have an account?' : 'New to Marigold?' }}
+        <a
+          class="font-semibold underline underline-offset-4"
+          [routerLink]="signup ? '/login' : '/signup'"
+        >
+          {{ signup ? 'Log in' : 'Sign up' }}
+        </a>
+      </p>
+    }
+  </div>
+</section>

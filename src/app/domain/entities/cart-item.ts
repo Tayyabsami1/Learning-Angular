@@ -6,4 +6,3 @@ export interface CartItem {
   readonly product: CartProduct;
   readonly quantity: number;
 }
-

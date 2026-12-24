@@ -1,6 +1,8 @@
 <section class="shop-container pb-12 pt-4 md:pb-20">
-  <a class="inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
-     routerLink="/products">
+  <a
+    class="inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline"
+    routerLink="/products"
+  >
     <span aria-hidden="true">←</span> All products
   </a>
 
@@ -21,17 +23,24 @@
           <div class="flex flex-wrap items-center gap-4">
             <p class="text-2xl font-semibold">{{ product.priceInCents / 100 | currency: 'USD' }}</p>
             @if (product.stock > 0) {
-              <span class="badge bg-success/10 text-success">In stock · {{ product.stock }} available</span>
+              <span class="badge bg-success/10 text-success"
+                >In stock · {{ product.stock }} available</span
+              >
             } @else {
               <span class="badge bg-sale/10 text-sale">Out of stock</span>
             }
           </div>
-          <p class="mt-7 max-w-prose border-t border-line pt-6 leading-relaxed text-muted lg:text-lg">
+          <p
+            class="mt-7 max-w-prose border-t border-line pt-6 leading-relaxed text-muted lg:text-lg"
+          >
             {{ product.description }}
           </p>
           <div class="mt-8 max-w-sm">
             <app-add-to-cart [product]="product" />
-            <a routerLink="/cart" class="mt-4 block text-center font-semibold underline-offset-4 hover:underline">
+            <a
+              routerLink="/cart"
+              class="mt-4 block text-center font-semibold underline-offset-4 hover:underline"
+            >
               View shopping bag →
             </a>
           </div>

@@ -7,10 +7,10 @@ export class HttpState {
   readonly errorMessage = signal<string | null>(null);
 
   startRequest(): void {
-    this.pending.update(count => count + 1);
+    this.pending.update((count) => count + 1);
   }
 
   finishRequest(): void {
-    this.pending.update(count => count - 1);
+    this.pending.update((count) => count - 1);
   }
 }

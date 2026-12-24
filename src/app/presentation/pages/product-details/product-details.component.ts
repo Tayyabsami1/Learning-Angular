@@ -12,7 +12,13 @@ import { AddToCartComponent } from '@presentation/components/add-to-cart';
 
 @Component({
   selector: 'app-product-details',
-  imports: [AddToCartComponent, CurrencyPipe, RouterLink, ProductGalleryComponent, ProductDetailsSkeletonComponent],
+  imports: [
+    AddToCartComponent,
+    CurrencyPipe,
+    RouterLink,
+    ProductGalleryComponent,
+    ProductDetailsSkeletonComponent
+  ],
   templateUrl: './product-details.component.html'
 })
 export class ProductDetailsComponent {
