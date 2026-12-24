@@ -54,7 +54,9 @@ export class AuthComponent {
       this.session.start(account);
       void this.router.navigateByUrl('/products', { replaceUrl: true });
     } catch {
-      this.error.set('Unable to access demo accounts. Use localhost or HTTPS and allow browser storage.');
+      this.error.set(
+        'Unable to access demo accounts. Use localhost or HTTPS and allow browser storage.'
+      );
     } finally {
       this.busy.set(false);
     }

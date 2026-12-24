@@ -99,15 +99,6 @@
     background: var(--color-plum-hover);
   }
 
-  .btn-accent {
-    background: var(--color-marigold);
-    color: var(--color-ink);
-  }
-
-  .btn-accent:hover:not(:disabled) {
-    background: #ffb92b;
-  }
-
   .btn:disabled {
     cursor: not-allowed;
     opacity: 0.55;

@@ -7,7 +7,12 @@ import { GetProductByIdUseCase, GetProductsUseCase } from '@application/use-case
 import { ManageCartUseCase } from '@application/use-cases/cart';
 import { PlaceOrderUseCase } from '@application/use-cases/checkout';
 import { AuthenticateUseCase } from '@application/use-cases/auth';
-import { AuthRepository, CartRepository, OrderRepository, ProductRepository } from '@domain/repositories';
+import {
+  AuthRepository,
+  CartRepository,
+  OrderRepository,
+  ProductRepository
+} from '@domain/repositories';
 import {
   authInterceptor,
   errorInterceptor,

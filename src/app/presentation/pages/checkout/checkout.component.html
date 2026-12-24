@@ -37,15 +37,30 @@
           @let emailInvalid = customer.email.touched && customer.email.invalid;
 
           <label for="fullName" class="text-sm font-semibold">Full name</label>
-          <input id="fullName" class="field mt-1" formControlName="fullName" autocomplete="name"
-            required [attr.aria-invalid]="nameInvalid" [attr.aria-describedby]="nameInvalid ? 'name-error' : null" />
+          <input
+            id="fullName"
+            class="field mt-1"
+            formControlName="fullName"
+            autocomplete="name"
+            required
+            [attr.aria-invalid]="nameInvalid"
+            [attr.aria-describedby]="nameInvalid ? 'name-error' : null"
+          />
           @if (nameInvalid) {
             <p id="name-error" class="mt-1 text-sm text-sale">Enter your full name.</p>
           }
 
           <label for="email" class="mt-5 block text-sm font-semibold">Email address</label>
-          <input id="email" class="field mt-1" type="email" formControlName="email" autocomplete="email"
-            required [attr.aria-invalid]="emailInvalid" [attr.aria-describedby]="emailInvalid ? 'email-error' : null" />
+          <input
+            id="email"
+            class="field mt-1"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            required
+            [attr.aria-invalid]="emailInvalid"
+            [attr.aria-describedby]="emailInvalid ? 'email-error' : null"
+          />
           @if (emailInvalid) {
             <p id="email-error" class="mt-1 text-sm text-sale">Enter a valid email address.</p>
           }
@@ -57,7 +72,9 @@
             @for (field of shippingFields; track field.key) {
               @let control = form.controls.shipping.controls[field.key];
               @let invalid = control.touched && control.invalid;
-              <div [class]="field.key === 'address' || field.key === 'country' ? 'sm:col-span-2' : ''">
+              <div
+                [class]="field.key === 'address' || field.key === 'country' ? 'sm:col-span-2' : ''"
+              >
                 <label [for]="field.key" class="text-sm font-semibold">{{ field.label }}</label>
                 <input
                   class="field mt-1"
@@ -84,7 +101,12 @@
         <ul class="my-5 divide-y divide-plum/10">
           @for (item of cart.items(); track item.product.id) {
             <li class="flex items-center gap-3 py-3">
-              <img [src]="item.product.thumbnailUrl" alt="" class="size-14 rounded-xl bg-surface object-contain p-1" />
+              <img
+                appProductImage
+                [src]="item.product.thumbnailUrl"
+                alt=""
+                class="size-14 rounded-xl bg-surface object-contain p-1"
+              />
               <div class="min-w-0 flex-1 text-sm">
                 <p class="break-words font-semibold">{{ item.product.name }}</p>
                 <p class="text-muted">Qty {{ item.quantity }}</p>
@@ -100,7 +122,9 @@
           <span>{{ cart.totalInCents() / 100 | currency: 'USD' }}</span>
         </div>
         @if (failed()) {
-          <p role="alert" class="mt-4 text-sale">Your order wasn’t placed. Check your bag and try again.</p>
+          <p role="alert" class="mt-4 text-sale">
+            Your order wasn’t placed. Check your bag and try again.
+          </p>
         }
         <button type="submit" class="btn mt-6 w-full" [disabled]="submitting()">
           {{ submitting() ? 'Placing order…' : 'Place demo order' }}

@@ -16,8 +16,15 @@
           @if (signup) {
             <div>
               <label for="firstName" class="text-sm font-semibold">First name</label>
-              <input class="field mt-1" id="firstName" formControlName="firstName" maxlength="40"
-                autocomplete="off" required [attr.aria-invalid]="fields.firstName.touched && fields.firstName.invalid" />
+              <input
+                class="field mt-1"
+                id="firstName"
+                formControlName="firstName"
+                maxlength="40"
+                autocomplete="off"
+                required
+                [attr.aria-invalid]="fields.firstName.touched && fields.firstName.invalid"
+              />
               @if (fields.firstName.touched && fields.firstName.invalid) {
                 <p role="alert" class="text-sm text-sale">Enter your first name.</p>
               }
@@ -25,27 +32,51 @@
           }
           <div>
             <label for="username" class="text-sm font-semibold">Username</label>
-            <input class="field mt-1" id="username" formControlName="username" autocomplete="username"
-              autocapitalize="none" required [attr.aria-invalid]="fields.username.touched && fields.username.invalid" />
+            <input
+              class="field mt-1"
+              id="username"
+              formControlName="username"
+              autocomplete="username"
+              autocapitalize="none"
+              required
+              [attr.aria-invalid]="fields.username.touched && fields.username.invalid"
+            />
             @if (fields.username.touched && fields.username.invalid) {
-              <p role="alert" class="text-sm text-sale">Use 3–32 letters, numbers or underscores.</p>
+              <p role="alert" class="text-sm text-sale">
+                Use 3–32 letters, numbers or underscores.
+              </p>
             }
           </div>
           <div>
             <label for="password" class="text-sm font-semibold">Password</label>
-            <input class="field mt-1" id="password" formControlName="password" type="password"
-              [attr.autocomplete]="signup ? 'new-password' : 'current-password'" required
-              [attr.aria-invalid]="fields.password.touched && fields.password.invalid" />
+            <input
+              class="field mt-1"
+              id="password"
+              formControlName="password"
+              type="password"
+              [attr.autocomplete]="signup ? 'new-password' : 'current-password'"
+              required
+              [attr.aria-invalid]="fields.password.touched && fields.password.invalid"
+            />
             @if (fields.password.touched && fields.password.invalid) {
               <p role="alert" class="text-sm text-sale">Use at least 8 characters.</p>
             }
           </div>
           @if (signup) {
-            @let mismatch = fields.confirmation.touched && (fields.confirmation.invalid || fields.confirmation.value !== fields.password.value);
+            @let mismatch =
+              fields.confirmation.touched &&
+              (fields.confirmation.invalid || fields.confirmation.value !== fields.password.value);
             <div>
               <label for="confirmation" class="text-sm font-semibold">Confirm password</label>
-              <input class="field mt-1" id="confirmation" formControlName="confirmation"
-                type="password" autocomplete="new-password" required [attr.aria-invalid]="mismatch" />
+              <input
+                class="field mt-1"
+                id="confirmation"
+                formControlName="confirmation"
+                type="password"
+                autocomplete="new-password"
+                required
+                [attr.aria-invalid]="mismatch"
+              />
               @if (mismatch) {
                 <p role="alert" class="text-sm text-sale">Enter the same password again.</p>
               }
@@ -61,7 +92,10 @@
       </form>
       <p class="mt-6 text-center text-sm">
         {{ signup ? 'Already have an account?' : 'New to Marigold?' }}
-        <a class="font-semibold underline underline-offset-4" [routerLink]="signup ? '/login' : '/signup'">
+        <a
+          class="font-semibold underline underline-offset-4"
+          [routerLink]="signup ? '/login' : '/signup'"
+        >
           {{ signup ? 'Log in' : 'Sign up' }}
         </a>
       </p>

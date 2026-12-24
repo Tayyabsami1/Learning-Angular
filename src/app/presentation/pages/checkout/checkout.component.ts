@@ -9,9 +9,11 @@ import { PlaceOrderUseCase } from '@application/use-cases/checkout';
 import type { OrderConfirmation } from '@domain/entities';
 import { CartService } from '@presentation/services';
 
+import { ProductImageDirective } from '@presentation/directives';
+
 @Component({
   selector: 'app-checkout',
-  imports: [CurrencyPipe, ReactiveFormsModule, RouterLink],
+  imports: [ProductImageDirective, CurrencyPipe, ReactiveFormsModule, RouterLink],
   templateUrl: './checkout.component.html'
 })
 export class CheckoutComponent {
@@ -57,7 +59,8 @@ export class CheckoutComponent {
 
     this.submitting.set(true);
     const order = { ...this.form.getRawValue(), items: this.cart.items() };
-    this.placeOrder.execute(order)
+    this.placeOrder
+      .execute(order)
       .pipe(
         takeUntilDestroyed(this.destroyRef),
         finalize(() => this.submitting.set(false))
