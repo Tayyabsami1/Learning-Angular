@@ -1,12 +1,12 @@
-import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { pieces } from './pieces';
+import { Component, input } from '@angular/core';
+import type { Product } from '@domain/entities';
+import { ProductCardComponent } from '@presentation/components/product-card';
 
 @Component({
   selector: 'app-product-grid',
-  imports: [RouterLink],
+  imports: [ProductCardComponent],
   templateUrl: './product-grid.component.html'
 })
 export class ProductGridComponent {
-  protected readonly pieces = pieces;
+  readonly products = input.required<readonly Product[]>();
 }

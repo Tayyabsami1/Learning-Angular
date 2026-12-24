@@ -10,7 +10,7 @@ import { ProductGridComponent } from '@presentation/components/product-grid';
     <section class="shop-container py-10">
       <p class="mb-3 text-xs font-bold uppercase tracking-widest">The debut collection</p>
       <h1>All products</h1>
-      <app-product-grid />
+      <app-product-grid [products]="products()" />
     </section>
   `
 })
